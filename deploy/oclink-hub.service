@@ -1,0 +1,18 @@
+[Unit]
+Description=oclink hub (rm.sdevt.bond) - bridge for OpenComputers agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/oclink/bin/oclink hub --listen 127.0.0.1:7778 --state /var/lib/oclink
+Restart=always
+RestartSec=3
+StateDirectory=oclink
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

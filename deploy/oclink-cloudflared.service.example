@@ -1,0 +1,15 @@
+[Unit]
+Description=oclink Cloudflare tunnel (rm/dl через CF)
+After=network-online.target oclink-hub.service oclink-dl.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# токен туннеля: cloudflared tunnel token (создаётся в Cloudflare Zero Trust).
+# Для доменов нужны ingress-правила: dl.DOMAIN -> http://127.0.0.1:7780, rm.DOMAIN -> http://127.0.0.1:7778
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate tunnel run --token __TUNNEL_TOKEN__
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+# oclink-client
+
+# секреты и состояние
+deploy/oclink-cloudflared.service
+*.pem
+*.key
+machines.json
+.env
+
+# сборка
+/dist/
+/oclink
+/oclink.exe
+/ocsim
+/ocsim.exe
+*.test
+
+# системное
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

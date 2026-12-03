@@ -1,0 +1,17 @@
+[Unit]
+Description=oclink dl (dl.sdevt.bond) - static files for OpenComputers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/oclink/bin/oclink dl --listen 127.0.0.1:7780 --dir /srv/oclink/dl
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
